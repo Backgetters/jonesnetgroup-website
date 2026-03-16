@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jones Net Group Inc. - AI-Powered Digital Transformation</title>
+    <meta name="description" content="Jones Net Group Inc. - AI Integration, Digital Asset Revitalization, and Business Intelligence. Transforming businesses through technology since 2017.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #0a0a0f; --secondary: #12121a; --accent: #1a1a2e;
+            --highlight: #00d4ff; --text: #ffffff; --text-muted: #a0a0b0;
+            --gradient-1: linear-gradient(135deg, #00d4ff 0%, #7b2cbf 100%);
+            --gradient-2: linear-gradient(135deg, #ff006e 0%, #8338ec 100%);
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background: var(--primary); color: var(--text); line-height: 1.6; }
+        .bg-animation { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+        .bg-animation::before {
+            content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: radial-gradient(circle at 20% 80%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 0, 110, 0.1) 0%, transparent 50%);
+            animation: bgPulse 20s ease-in-out infinite;
+        }
+        @keyframes bgPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        nav { position: fixed; top: 0; width: 100%; background: rgba(10, 10, 15, 0.8); backdrop-filter: blur(20px); z-index: 1000; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(0, 212, 255, 0.1); }
+        .logo { font-size: 1.5rem; font-weight: 800; background: var(--gradient-1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+        .nav-links a { color: var(--text-muted); text-decoration: none; font-weight: 500; transition: all 0.3s; }
+        .nav-links a:hover { color: var(--highlight); }
+        .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 8rem 5% 4rem; }
+        .hero-content { max-width: 1000px; animation: fadeInUp 1s ease; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .hero-badge { display: inline-block; padding: 0.5rem 1.5rem; background: rgba(0, 212, 255, 0.1); border: 1px solid rgba(0, 212, 255, 0.3); border-radius: 50px; font-size: 0.9rem; color: var(--highlight); margin-bottom: 2rem; }
+        .hero h1 { font-size: clamp(3rem, 6vw, 5rem); font-weight: 800; margin-bottom: 1.5rem; }
+        .hero h1 .gradient-text { background: var(--gradient-1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { font-size: 1.25rem; color: var(--text-muted); margin-bottom: 0.5rem; max-width: 700px; margin-left: auto; margin-right: auto; }
+        .hero p.subtitle { font-size: 1.1rem; margin-bottom: 2.5rem; }
+        .cta-group { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+        .cta-button { display: inline-flex; align-items: center; gap: 0.5rem; padding: 1rem 2rem; border-radius: 50px; font-weight: 600; text-decoration: none; transition: all 0.3s; }
+        .cta-primary { background: var(--gradient-1); color: var(--text); }
+        .cta-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 40px rgba(0, 212, 255, 0.4); }
+        .cta-secondary { background: transparent; color: var(--text); border: 2px solid rgba(255, 255, 255, 0.2); }
+        .cta-secondary:hover { border-color: var(--highlight); background: rgba(0, 212, 255, 0.1); }
+        .marquee-section { padding: 2rem 0; background: var(--secondary); overflow: hidden; }
+        .marquee { display: flex; animation: marquee 30s linear infinite; }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        .marquee-content { display: flex; gap: 4rem; padding: 0 2rem; white-space: nowrap; }
+        .marquee-item { display: flex; align-items: center; gap: 1rem; color: var(--text-muted); }
+        .marquee-item span { color: var(--highlight); font-weight: 600; }
+        section { padding: 6rem 5%; }
+        .section-header { text-align: center; max-width: 700px; margin: 0 auto 4rem; }
+        .section-header h2 { font-size: 2.5rem; font-weight: 700; margin-bottom: 1rem; }
+        .section-header h2 span { background: var(--gradient-1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .section-header p { color: var(--text-muted); font-size: 1.1rem; }
+        .services { background: var(--secondary); }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem; max-width: 1200px; margin: 0 auto; }
+        .service-card { background: var(--accent); padding: 2.5rem; border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.05); transition: all 0.4s; }
+        .service-card:hover { transform: translateY(-10px); border-color: rgba(0, 212, 255, 0.2); }
+        .service-icon { width: 60px; height: 60px; background: var(--gradient-1); border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin-bottom: 1.5rem; }
+        .service-card h3 { font-size: 1.3rem; margin-bottom: 1rem; }
+        .service-card p { color: var(--text-muted); font-size: 0.95rem; }
+        .service-features { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, 0.05); }
+        .service-features li { list-style: none; color: var(--text-muted); font-size: 0.9rem; padding: 0.3rem 0; padding-left: 1.5rem; position: relative; }
+        .service-features li::before { content: '→'; position: absolute; left: 0; color: var(--highlight); }
+        .capabilities-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; max-width: 1200px; margin: 0 auto; }
+        .capability-item { display: flex; align-items: flex-start; gap: 1rem; padding: 1.5rem; background: var(--secondary); border-radius: 15px; border: 1px solid rgba(255, 255, 255, 0.05); }
+        .capability-icon { width: 50px; height: 50px; min-width: 50px; background: rgba(0, 212, 255, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+        .capability-content h4 { margin-bottom: 0.5rem; }
+        .capability-content p { color: var(--text-muted); font-size: 0.9rem; }
+        .about { background: var(--secondary); }
+        .about-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+        .about-text h2 { font-size: 2.5rem; margin-bottom: 1.5rem; }
+        .about-text h2 span { background: var(--gradient-2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .about-text p { color: var(--text-muted); margin-bottom: 1.5rem; }
+        .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+        .stat-card { background: var(--accent); padding: 2rem; border-radius: 15px; text-align: center; }
+        .stat-number { font-size: 3rem; font-weight: 800; background: var(--gradient-1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .stat-label { color: var(--text-muted); font-size: 0.9rem; }
+        .divisions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; max-width: 1200px; margin: 0 auto; }
+        .division-card { background: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%); padding: 2.5rem; border-radius: 20px; text-align: center; border: 1px solid rgba(0, 212, 255, 0.1); }
+        .division-icon { width: 80px; height: 80px; background: var(--gradient-1); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 2rem; margin: 0 auto 1.5rem; }
+        .division-card h3 { font-size: 1.4rem; margin-bottom: 0.5rem; }
+        .division-card .subtitle { color: var(--highlight); font-size: 0.9rem; margin-bottom: 1rem; }
+        .division-card p { color: var(--text-muted); }
+        .cta-section { background: var(--gradient-1); padding: 5rem 5%; text-align: center; }
+        .cta-section h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+        .cta-section p { font-size: 1.2rem; opacity: 0.9; margin-bottom: 2rem; }
+        .cta-section .cta-button { background: var(--text); color: var(--primary); }
+        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; max-width: 800px; margin: 3rem auto 0; }
+        .contact-card { padding: 2rem; background: var(--accent); border-radius: 15px; text-align: center; }
+        .contact-icon { width: 60px; height: 60px; background: var(--gradient-1); border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin: 0 auto 1rem; }
+        .contact-card a { color: var(--highlight); text-decoration: none; }
+        footer { background: var(--primary); padding: 3rem 5%; text-align: center; border-top: 1px solid rgba(255, 255, 255, 0.05); }
+        .footer-logo { font-size: 1.5rem; font-weight: 800; background: var(--gradient-1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 1rem; }
+        footer p { color: var(--text-muted); font-size: 0.9rem; }
+        @media (max-width: 768px) { .nav-links { display: none; } .about-content { grid-template-columns: 1fr; } .services-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    <nav>
+        <div class="logo">JONES NET GROUP</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#capabilities">Capabilities</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#divisions">Divisions</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-badge">🚀 Now Offering AI-Powered Solutions</div>
+            <h1>Transform Your Business with <span class="gradient-text">Intelligent Technology</span></h1>
+            <p>Jones Net Group Inc. — Digital Asset Revitalization & AI Services</p>
+            <p class="subtitle">Since 2017, we've been helping businesses leverage cutting-edge technology to achieve their goals.</p>
+            <div class="cta-group">
+                <a href="#contact" class="cta-button cta-primary">Start Your Project →</a>
+                <a href="#services" class="cta-button cta-secondary">Explore Services</a>
+            </div>
+        </div>
+    </section>
+    <section class="marquee-section">
+        <div class="marquee">
+            <div class="marquee-content">
+                <div class="marquee-item"><span>AI Integration</span> — Custom AI solutions</div>
+                <div class="marquee-item"><span>Web Development</span> — Modern websites</div>
+                <div class="marquee-item"><span>Digital Marketing</span> — Grow online</div>
+                <div class="marquee-item"><span>Business Intelligence</span> — Data insights</div>
+                <div class="marquee-item"><span>Brand Design</span> — Visual identity</div>
+                <div class="marquee-item"><span>Automation</span> — Streamline operations</div>
+                <div class="marquee-item"><span>AI Integration</span> — Custom AI solutions</div>
+                <div class="marquee-item"><span>Web Development</span> — Modern websites</div>
+                <div class="marquee-item"><span>Digital Marketing</span> — Grow online</div>
+                <div class="marquee-item"><span>Business Intelligence</span> — Data insights</div>
+                <div class="marquee-item"><span>Brand Design</span> — Visual identity</div>
+                <div class="marquee-item"><span>Automation</span> — Streamline operations</div>
+            </div>
+        </div>
+    </section>
+    <section class="services" id="services">
+        <div class="section-header">
+            <h2>Our <span>Services</span></h2>
+            <p>Comprehensive digital solutions tailored to your business needs</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🤖</div>
+                <h3>AI Integration & Automation</h3>
+                <p>Harness the power of artificial intelligence to automate workflows and create intelligent systems.</p>
+                <ul class="service-features">
+                    <li>Custom AI agent development</li>
+                    <li>Workflow automation</li>
+                    <li>Chatbot & conversational AI</li>
+                    <li>Process optimization</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">💻</div>
+                <h3>Web Development</h3>
+                <p>Modern, responsive websites and web applications built with cutting-edge technology.</p>
+                <ul class="service-features">
+                    <li>Responsive website design</li>
+                    <li>Web applications</li>
+                    <li>E-commerce solutions</li>
+                    <li>API development</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🎨</div>
+                <h3>Digital Design & Branding</h3>
+                <p>Professional visual assets that capture your brand essence.</p>
+                <ul class="service-features">
+                    <li>Logo & brand identity</li>
+                    <li>Marketing materials</li>
+                    <li>Social media graphics</li>
+                    <li>AI-generated imagery</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📊</div>
+                <h3>Business Intelligence</h3>
+                <p>Transform your data into actionable insights with custom dashboards and analytics.</p>
+                <ul class="service-features">
+                    <li>Data visualization</li>
+                    <li>Custom dashboards</li>
+                    <li>Automated reporting</li>
+                    <li>Predictive analytics</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🚀</div>
+                <h3>Digital Marketing</h3>
+                <p>Strategic marketing campaigns to grow your online presence and reach your audience.</p>
+                <ul class="service-features">
+                    <li>Content strategy</li>
+                    <li>Social media management</li>
+                    <li>SEO optimization</li>
+                    <li>Email marketing</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🔧</div>
+                <h3>Technical Consulting</h3>
+                <p>Expert guidance on technology adoption, system architecture, and digital transformation.</p>
+                <ul class="service-features">
+                    <li>Technology assessment</li>
+                    <li>System architecture</li>
+                    <li>Digital transformation</li>
+                    <li>Process optimization</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    <section class="capabilities" id="capabilities">
+        <div class="section-header">
+            <h2>What We Can <span>Do</span></h2>
+            <p>Real capabilities powered by modern tools and expertise</p>
+        </div>
+        <div class="capabilities-grid">
+            <div class="capability-item">
+                <div class="capability-icon">⚡</div>
+                <div class="capability-content">
+                    <h4>One-Shot Website Creation</h4>
+                    <p>Complete, professional websites built in hours, not weeks.</p>
+                </div>
+            </div>
+            <div class="capability-item">
+                <div class="capability-icon">🤖</div>
+                <div class="capability-content">
+                    <h4>AI Agent Development</h4>
+                    <p>Custom AI agents that handle tasks and integrate with your systems.</p>
+                </div>
+            </div>
+            <div class="capability-item">
+                <div class="capability-icon">📄</div>
+                <div class="capability-content">
+                    <h4>Document Processing</h4>
+                    <p>PDF analysis, contract review, data extraction, automated generation.</p>
+                </div>
+            </div>
+            <div class="capability-item">
+                <div class="capability-icon">🔍</div>
+                <div class="capability-content">
+                    <h4>Research & Intelligence</h4>
+                    <p>Market research, competitor analysis, academic research.</p>
+                </div>
+            </div>
+            <div class="capability-item">
+                <div class="capability-icon">📧</div>
+                <div class="capability-content">
+                    <h4>Email Automation</h4>
+                    <p>Automated sequences, personalized outreach, inbox management.</p>
+                </div>
+            </div>
+            <div class="capability-item">
+                <div class="capability-icon">📱</div>
+                <div class="capability-content">
+                    <h4>Social Media Management</h4>
+                    <p>Content creation, scheduling, engagement tracking.</p>
+                </div>
+            </div>
+            <div class="capability-item">
+                <div class="capability-icon">💰</div>
+                <div class="capability-content">
+                    <h4>Financial Analysis</h4>
+                    <p>Budget planning, invoicing, expense tracking, reporting.</p>
+                </div>
+            </div>
+            <div class="capability-item">
+                <div class="capability-icon">🎯</div>
+                <div class="capability-content">
+                    <h4>A/B Testing & Optimization</h4>
+                    <p>Experiment design, statistical analysis, conversion optimization.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="about" id="about">
+        <div class="about-content">
+            <div class="about-text">
+                <h2>Building the <span>Future</span> Since 2017</h2>
+                <p>Jones Net Group Inc. is a Canadian corporation dedicated to helping businesses thrive in the digital age.</p>
+                <p>From AI-powered automation to stunning visual design, we provide comprehensive digital services that transform how businesses operate.</p>
+                <p>Our mission is to democratize access to cutting-edge technology, making enterprise-level solutions available to businesses of all sizes.</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">7+</div>
+                    <div class="stat-label">Years in Business</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">100+</div>
+                    <div class="stat-label">Projects Delivered</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Happy Clients</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">4</div>
+                    <div class="stat-label">Specialized Divisions</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="divisions" id="divisions">
+        <div class="section-header">
+            <h2>Our <span>Divisions</span></h2>
+            <p>Specialized teams for every aspect of your digital needs</p>
+        </div>
+        <div class="divisions-grid">
+            <div class="division-card">
+                <div class="division-icon">🌐</div>
+                <h3>Echotyne Global</h3>
+                <p class="subtitle">Digital Services Division</p>
+                <p>Comprehensive digital solutions for modern businesses</p>
+            </div>
+            <div class="division-card">
+                <div class="division-icon">📢</div>
+                <h3>Echotyne Digital</h3>
+                <p class="subtitle">Social Media & Marketing</p>
+                <p>Content creation, social media management, and marketing</p>
+            </div>
+            <div class="division-card">
+                <div class="division-icon">🤝</div>
+                <h3>Echotyne Services</h3>
+                <p class="subtitle">Client Operations</p>
+                <p>Proposals, project delivery, and client support</p>
+            </div>
+            <div class="division-card">
+                <div class="division-icon">📡</div>
+                <h3>Echotyne Signal</h3>
+                <p class="subtitle">Research & Intelligence</p>
+                <p>Research, alerts, dashboards, and business intelligence</p>
+            </div>
+        </div>
+    </section>
+    <section class="cta-section">
+        <h2>Ready to Transform Your Business?</h2>
+        <p>Let's discuss how we can help you achieve your goals with cutting-edge technology.</p>
+        <a href="#contact" class="cta-button cta-primary">Get Started Today →</a>
+    </section>
+    <section class="contact" id="contact">
+        <div class="section-header">
+            <h2>Get In <span>Touch</span></h2>
+            <p>Ready to start your project? Let's connect.</p>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-card">
+                <div class="contact-icon">📧</div>
+                <h4>Email</h4>
+                <p><a href="mailto:info@jonesnetgroup.com">info@jonesnetgroup.com</a></p>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon">📍</div>
+                <h4>Location</h4>
+                <p>Toronto, Ontario, Canada</p>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon">🏢</div>
+                <h4>Company</h4>
+                <p>Jones Net Group Inc.</p>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <div class="footer-logo">JONES NET GROUP</div>
+        <p>&copy; 2024 Jones Net Group Inc. All rights reserved. | Since 2017</p>
+    </footer>
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
+        });
+    </script>
+</body>
+</html>
